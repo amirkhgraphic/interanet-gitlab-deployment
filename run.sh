@@ -44,6 +44,15 @@ fi
 
 echo -e "${GREEN}[OK] Critical variables are valid.${NC}\n"
 
+echo -e "${GREEN}[OK] Critical variables are valid.${NC}\n"
+
+if [ -f "./scripts/setup-swap.sh" ]; then
+    bash ./scripts/setup-swap.sh
+else
+    echo -e "${YELLOW}[WARNING] ./scripts/setup-swap.sh not found. Skipping swap check.${NC}"
+fi
+echo ""
+
 read -p "Do you want to run the auto-tune script to optimize GitLab for this server's RAM/CPU? (y/n): " -n 1 -r
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
